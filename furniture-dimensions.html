@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to add dimensions to furniture photos on iPhone | DimensionSnap</title>
+  <meta name="description" content="Measure a chair or sofa for sale, label two photos on your iPhone and turn width, depth and height into a copyable listing with a free template.">
+  <link rel="canonical" href="https://alexdea123.github.io/dimensionsnap-support/furniture-dimensions.html">
+  <link rel="stylesheet" href="site.css">
+  <link rel="icon" href="mark.svg">
+  <style>
+    article h1{font-size:clamp(2.2rem,6vw,3.5rem)}
+    figure{margin:1.8rem 0}figure img{border-radius:1rem;width:100%;max-width:500px;display:block;margin:auto}
+    figcaption{font-size:.9rem;color:var(--muted);margin-top:.75rem}
+    li{margin:.6rem 0}ol{padding-left:1.25rem}
+    .sheet{padding:1rem;border:1px solid var(--line);border-radius:1rem;margin:1rem 0}
+    .row{display:flex;gap:.8rem;flex-wrap:wrap}label{flex:1 1 6rem;font-weight:600}
+    input,select,output{font:inherit;display:block;width:100%;padding:.55rem;border:1px solid var(--line);border-radius:.5rem}
+    output{margin:1rem 0 0;user-select:all;font-weight:600;overflow-wrap:anywhere}
+    .sheet p{font-size:.9rem}
+  </style>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="./"><img src="mark.svg" width="38" height="38" alt="">DimensionSnap</a>
+  <nav><a href="./#guide">Help</a><a href="privacy.html">Privacy</a></nav>
+</header>
+<main>
+<article>
+  <h1>How to add dimensions to furniture photos on iPhone</h1>
+  <p>When a buyer asks “Will it fit?” send two photos. Put the overall width and height on a front view. Put the depth on a side view. That keeps the arrows easy to read, even in a small listing thumbnail.</p>
+  <figure>
+    <img src="chair.svg" alt="Example front view of a chair with arrows spanning its width of 82 cm and height of 74 cm.">
+    <figcaption>Example only. The horizontal arrow spans the outside of both arms. The vertical arrow runs from the floor to the top of the back.</figcaption>
+  </figure>
+  <h2>Measure the outside edges first</h2>
+  <ol>
+    <li><strong>Width.</strong> Use a tape measure across the widest points. Check whether the arms or legs stick out farther than the seat.</li>
+    <li><strong>Depth.</strong> From the side, measure horizontally from the front edge to the rearmost point. A sloping back can extend well past the rear legs. Use a wall as a vertical reference if it helps.</li>
+    <li><strong>Height.</strong> Measure from the floor to the highest point. If the back cushion comes off, list both heights and label them.</li>
+  </ol>
+  <p>For a dining chair, add the seat height separately so a buyer can check it against a table. For a sofa, note whether the legs come off. A doorway fit also depends on turns, angles and clearance.</p>
+  <h2>Make a listing you can paste</h2>
+  <p>Enter your tape measurements in one unit. Select the finished line to copy it into your listing. The numbers stay in this page.</p>
+  <div class="sheet">
+    <div class="row">
+      <label>Width<input type="number" min="0" step="any" placeholder="82" inputmode="decimal"></label>
+      <label>Depth<input type="number" min="0" step="any" placeholder="78" inputmode="decimal"></label>
+      <label>Height<input type="number" min="0" step="any" placeholder="74" inputmode="decimal"></label>
+      <label>Unit<select><option>cm</option><option>in</option><option>mm</option></select></label>
+    </div>
+    <output aria-live="polite">Overall dimensions — ___ wide × ___ deep × ___ high</output>
+    <p>Example with a side measurement of 78 cm<br>82 cm wide × 78 cm deep × 74 cm high</p>
+  </div>
+  <h2>Label the photos on your iPhone</h2>
+  <p>Take each photo straight on, leaving a little space around the furniture. In Photos, open the image, tap Edit, then Markup. Use the add button to insert shapes and text for the measurements. Keep the original numbers in your listing too.</p>
+  <p>In DimensionSnap, choose a photo and drag between the two points you measured. Enter the tape reading and unit. Repeat for the other arrow, then choose Export and Square for a listing image. Use a separate side photo for depth.</p>
+  <p>A single front photo cannot tell you how deep that chair is. Even a known reference works for estimates only when the reference and the length lie on the same plane. Use a tape for anything that needs to fit.</p>
+  <a class="button" href="./#guide">See how DimensionSnap works</a>
+</article>
+</main>
+<footer><span>DimensionSnap for iPhone and iPad</span><a href="privacy.html">Privacy policy</a></footer>
+<script>
+const sheet = document.querySelector('.sheet');
+sheet.addEventListener('input', () => {
+  const unit = sheet.querySelector('select').value;
+  const sizes = [...sheet.querySelectorAll('input')].map((field, i) =>
+    (field.valueAsNumber > 0 ? field.value : '___') + ' ' + unit + ' ' + ['wide', 'deep', 'high'][i]);
+  sheet.querySelector('output').textContent = 'Overall dimensions — ' + sizes.join(' × ');
+});
+</script>
+</body>
+</html>
